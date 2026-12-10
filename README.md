@@ -86,3 +86,4 @@ El sistema utilizará exclusivamente datos ficticios, sin datos personales reale
 
 * **Límite por entidad relacionada (R2):** Un mismo cliente podrá tener como máximo 4 pedidos de calzado asociados, independientemente de su tipo y estado.
 * **Capacidad máxima por tipo (R3):** Sin contabilizar los registros en estado Entregado, la capacidad máxima será de 10 Zapatilla, 8 ZapatoFormal y 6 Bota.
+HOLA

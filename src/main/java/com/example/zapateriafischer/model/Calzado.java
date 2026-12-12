@@ -72,7 +72,12 @@ public abstract class Calzado {
         this.estado = estado;
     }
 
+//metos astactos
+    public abstract double calcularValorAlto();
 
+    public abstract double calcularValorBajo();
+
+    public abstract double calculoTotal();
 
 
 

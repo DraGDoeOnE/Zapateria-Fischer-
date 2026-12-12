@@ -1,6 +1,4 @@
-package org.example.zapateriaficher.conexionbd;
-
-import com.example.zapateriafischer.conexion.ConexionBD;
+package com.example.zapateriafischer.conexion;
 
 import java.sql.Connection;
 import java.sql.SQLException;
@@ -11,10 +9,8 @@ public class PruebaConexion {
 
         try (Connection conexion = ConexionBD.obtenerConexion()){
             System.out.println("Conexion establecida a la base de datos!");
-        }catch (PersistenciaException | SQLException e){
+        }catch (SQLException e){
             System.out.println("Error de conexion: " + e.getMessage());
         }
-
     }
-
 }

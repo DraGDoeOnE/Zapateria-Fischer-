@@ -1,6 +1,6 @@
 package com.example.zapateriafischer.model;
 
-public class Zapatilla extends Calzado{
+public class Zapatilla extends Calzado implements Garantia{
 
 //Atributos
     private boolean tipoUso,nivelAmortiguacion;
@@ -40,5 +40,10 @@ public class Zapatilla extends Calzado{
     @Override
     public double calculoTotal() {
         return precio + calcularValorAlto() + calcularValorBajo();
+    }
+    //se arregla el impelemto
+    @Override
+    public int calcularMesesGarantia() {
+        return 6;
     }
 }

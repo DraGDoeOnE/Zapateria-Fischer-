@@ -1,6 +1,6 @@
 package com.example.zapateriafischer.model;
 
-public class ZapatoFormal extends Calzado {
+public class ZapatoFormal extends Calzado implements Garantia {
 private static final double precio =35000;
 
 private boolean tipoCierre;
@@ -70,5 +70,10 @@ private int alturaTacoCm;
 
     public double calculoTotal() {
         return precio + calcularValorAlto() + calcularValorBajo();
+    }
+    //se arregla el impelemto
+    @Override
+    public int calcularMesesGarantia() {
+        return 6;
     }
 }

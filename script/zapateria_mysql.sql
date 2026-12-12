@@ -1,4 +1,4 @@
-DROP DATABASE IF NOT EXISTS zapateriafischer;
+DROP DATABASE IF EXISTS zapateriafischer;
 
 CREATE DATABASE zapateriafischer
     CHARACTER SET utf8mb4

@@ -16,7 +16,7 @@ private int alturaTacoCm;
     public ZapatoFormal(String codigo, String estado, String marca, String material, String color, int talla, boolean tipoCierre, int alturaTacoCm) {
         super(codigo, estado, marca, material, color, talla);
         this.tipoCierre = tipoCierre;
-        this.alturaTacoCm = alturaTacoCm;
+        setAlturaTacoCm(alturaTacoCm);
     }
     //GGSS
 
@@ -33,6 +33,9 @@ private int alturaTacoCm;
     }
 
     public void setAlturaTacoCm(int alturaTacoCm) {
+        if (alturaTacoCm < 1 || alturaTacoCm > 8) {
+            throw new IllegalArgumentException("Los cm no pueden menores a 1 ni mayores a 8 ni nulos");
+        }
         this.alturaTacoCm = alturaTacoCm;
     }
 

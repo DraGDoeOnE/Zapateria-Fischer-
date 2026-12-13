@@ -2,6 +2,7 @@ package com.example.zapateriafischer.controller;
 
 import com.example.zapateriafischer.dao.ClienteDAO;
 import com.example.zapateriafischer.dao.ClienteDAOImpl;
+import com.example.zapateriafischer.dao.PersistenciaException;
 import com.example.zapateriafischer.model.Cliente;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -104,7 +105,7 @@ public class ClienteController {
                 new SimpleStringProperty(c.getValue().getCorreo()));
 
         tblClientes.setItems(listaClientes);
-
+        cargarCliente();
         tblClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
 
             if (seleccionado != null) {
@@ -118,7 +119,13 @@ public class ClienteController {
             }
         });
     }
-
+    private void cargarCliente(){
+        try {
+            listaClientes.setAll(clienteDAO.obtenerTodos());
+        }catch (PersistenciaException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+    }
     //metodo crear cliente
     private void agregarCliente() {
 
@@ -140,11 +147,12 @@ public class ClienteController {
                 }
             }
 
-            listaClientes.add(nuevo);
+            clienteDAO.insertar(nuevo);
+            cargarCliente();
             limpiarFormulario(); //metodo para despues
             lblMensaje.setText("Cliente registrado correctamente.");
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
     }
@@ -166,11 +174,12 @@ public class ClienteController {
             seleccionado.setTelefono(txtTelefono.getText());
             seleccionado.setCorreo(txtCorreo.getText());
 
+            clienteDAO.actualizar(seleccionado);
             tblClientes.refresh();
             limpiarFormulario(); //metodo para despues
             lblMensaje.setText("Cliente actualizado correctamente.");
 
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
     }
@@ -184,6 +193,15 @@ public class ClienteController {
             return;
         }
 
+        try {
+            clienteDAO.eliminar(seleccionado.getRut());
+            cargarCliente();
+            limpiarFormulario();
+            lblMensaje.setText("Pedido " + seleccionado.getRut() + " eliminado.");
+
+        }catch (PersistenciaException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
         listaClientes.remove(seleccionado);
         limpiarFormulario();
         lblMensaje.setText("Cliente eliminado.");

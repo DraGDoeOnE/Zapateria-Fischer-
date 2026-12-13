@@ -1,5 +1,8 @@
 package com.example.zapateriafischer.controller;
 
+import com.example.zapateriafischer.dao.CalzadoDAO;
+import com.example.zapateriafischer.dao.CalzadoDAOImpl;
+import com.example.zapateriafischer.dao.PersistenciaException;
 import com.example.zapateriafischer.model.*;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -134,6 +137,7 @@ public class VentaController {
     @FXML
     private Label lblMensaje;
 
+    private final CalzadoDAO calzadoDAO = new CalzadoDAOImpl();
     private final ObservableList<Calzado> listaCalzados = FXCollections.observableArrayList();
 
     public void initialize() {
@@ -243,6 +247,17 @@ public class VentaController {
 
         //mostrar detalle
         tblCalzados.getSelectionModel().selectedItemProperty().addListener((observable, anterior, seleccionado) -> mostrarDetalle(seleccionado));
+
+        //cargarcalzados al dao
+        cargarCalzados();
+    }
+
+    private void cargarCalzados() { // <-- Aquí pegas el método nuevo
+        try {
+            listaCalzados.setAll(calzadoDAO.listarTodos());
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("Error al cargar pedidos: " + e.getMessage());
+        }
     }
 
     private void mostrarDetalle(Calzado calzado) {
@@ -384,10 +399,12 @@ public class VentaController {
                 }
             }
 
-            listaCalzados.add(nuevo);
+            calzadoDAO.guardar(nuevo);
+            cargarCalzados();
             limpiarFormulario();
             lblMensaje.setText("Pedido " + nuevo.getCodigo() + " registrado correctamente.");
-        } catch (IllegalArgumentException e) {
+
+        } catch (IllegalArgumentException | PersistenciaException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
     }
@@ -419,10 +436,11 @@ public class VentaController {
                 b.setImpermeable(chkImpermeable.isSelected());
             }
 
+            calzadoDAO.actualizar(seleccionado); //edita en la base de datos
             tblCalzados.refresh();
             mostrarDetalle(seleccionado);
             lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " actualizado.");
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenciaException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
     }
@@ -436,9 +454,16 @@ public class VentaController {
             return;
         }
 
-        listaCalzados.remove(seleccionado);
-        mostrarDetalle(null);
-        lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " eliminado.");
+        //elimina en la base de datos
+        try {
+            calzadoDAO.eliminar(seleccionado.getCodigo());
+            cargarCalzados();
+            limpiarFormulario();
+            lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " eliminado.");
+
+        }catch (PersistenciaException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
     }
 
     private void limpiarFormulario() {

@@ -1,6 +1,7 @@
 package com.example.zapateriafischer.controller;
 
 import com.example.zapateriafischer.model.Cliente;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -24,7 +25,7 @@ public class ClienteController {
     private TableColumn<Cliente, String> colRut;
 
     @FXML
-    private TableColumn<Cliente, String> colNombre;
+    private TableColumn<Cliente, String> colNombres;
 
     @FXML
     private TableColumn<Cliente, String> colApellidoPaterno;
@@ -63,7 +64,26 @@ public class ClienteController {
     public void initialize(){
 
         // Configurar columnas
+        colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRut()));
+        colNombres.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombres()));
+        colApellidoPaterno.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getApellidoPaterno()));
+        colApellidoMaterno.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getApellidoMaterno()));
+        colTelefono.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTelefono()));
+        colCorreo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCorreo()));
 
+        tblClientes.setItems(listaClientes);
+
+        tblClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+            if (seleccionado != null) {
+                txtRut.setText(seleccionado.getRut());
+                txtRut.setDisable(true); // El RUT es llave primaria, no se edita
+                txtNombres.setText(seleccionado.getNombres());
+                txtApellidoPaterno.setText(seleccionado.getApellidoPaterno());
+                txtApellidoMaterno.setText(seleccionado.getApellidoMaterno());
+                txtTelefono.setText(seleccionado.getTelefono());
+                txtCorreo.setText(seleccionado.getCorreo());
+            }
+        });
     }
 
 

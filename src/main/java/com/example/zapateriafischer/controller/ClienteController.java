@@ -115,6 +115,30 @@ public class ClienteController {
         }
     }
 
+    //metodo editarCliente
+    private void editarCliente() {
+        Cliente seleccionado = tblClientes.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un cliente de la tabla para editar.");
+            return;
+        }
+
+        try {
+            seleccionado.setNombres(txtNombres.getText());
+            seleccionado.setApellidoPaterno(txtApellidoPaterno.getText());
+            seleccionado.setApellidoMaterno(txtApellidoMaterno.getText());
+            seleccionado.setTelefono(txtTelefono.getText());
+            seleccionado.setCorreo(txtCorreo.getText());
+
+            tblClientes.refresh();
+            limpiarFormulario(); //metodo para despues
+            lblMensaje.setText("Cliente actualizado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+    }
+
 
 
 

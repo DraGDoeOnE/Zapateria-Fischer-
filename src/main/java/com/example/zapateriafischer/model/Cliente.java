@@ -2,6 +2,7 @@ package com.example.zapateriafischer.model;
 
 public class Cliente {
 
+    //Atributos
     private String rut;
     private String nombres;
     private String apellidoPaterno;

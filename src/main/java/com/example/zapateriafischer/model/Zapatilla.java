@@ -2,46 +2,70 @@ package com.example.zapateriafischer.model;
 
 public class Zapatilla extends Calzado implements Garantia{
 
-//Atributos
-    private boolean tipoUso,nivelAmortiguacion;
-    private static final double precio = 25000;
+    public static final String TIPO = "Zapatilla";
+    private static final int PRECIO_BASE = 25000;
+    private static final int RECARGO_USO = 10000;
+    private static final int RECARGO_AMORTIGUACION = 8000;
 
-//Constructores
+    //Atributos
+    private String tipoUso;
+    private String amortiguacion;
 
-    public Zapatilla(String codigo, String estado, String marca, String material, String color, int talla, boolean tipoUso, boolean nivelAmortiguacion) {
-        super(codigo, estado, marca, material, color, talla);
-        this.tipoUso = tipoUso;
-        this.nivelAmortiguacion = nivelAmortiguacion;
+    //Constructores
+    public Zapatilla() {
     }
 
-    public Zapatilla(boolean tipoUso, boolean nivelAmortiguacion) {
-        this.tipoUso = tipoUso;
-        this.nivelAmortiguacion = nivelAmortiguacion;
+    public Zapatilla(String codigo, String estado, String marca, int talla, String color, String material, Cliente cliente, String tipoUso, String amortiguacion) {
+        super(codigo, estado, marca, material, color, talla, cliente);
+        setTipoUso(tipoUso);
+        setAmortiguacion(amortiguacion);
     }
-    //metodo
-    // El metodo zapatilla (deportiva) bien el precio base de la zapatilla es $25 mil pesos
-    // se suman $10 mill pesos si el uso es Running o Deportiva
-    @Override
-    public double calcularValorAlto() {
-        if(tipoUso){
-            return 10000;
+
+    public String getTipoUso() {
+        return tipoUso;
+    }
+
+    public void setTipoUso(String tipoUso) {
+        if (tipoUso == null || (!tipoUso.equals("Urbana")
+                && !tipoUso.equals("Running")
+                && !tipoUso.equals("Deportiva"))) {
+            throw new IllegalArgumentException("Tipo de uso inválido.");
         }
-        return 0;
+        this.tipoUso = tipoUso;
     }
-    //$8 mil pesos si le ponen amortiguacion los cuales son Aire o gel
-    @Override
-    public double calcularValorBajo() {
-        if(nivelAmortiguacion){
-            return 8000;
+
+    public String getAmortiguacion() {
+        return amortiguacion;
+    }
+
+    public void setAmortiguacion(String amortiguacion) {
+        if (amortiguacion == null || (!amortiguacion.equals("Basica")
+                && !amortiguacion.equals("Aire")
+                && !amortiguacion.equals("Gel"))) {
+            throw new IllegalArgumentException("Amortiguación inválida.");
         }
-        return 0;
+        this.amortiguacion = amortiguacion;
     }
-    //ahora juntamos los dos metodos en uno
+
+    //metodos
+    @Override
+    public String getTipo() {
+        return TIPO;
+    }
+
     @Override
     public double calculoTotal() {
-        return precio + calcularValorAlto() + calcularValorBajo();
+        int precio = PRECIO_BASE;
+        if (tipoUso.equals("Running") || tipoUso.equals("Deportiva")) {
+            precio += RECARGO_USO;
+        }
+        if (amortiguacion.equals("Aire") || amortiguacion.equals("Gel")) {
+            precio += RECARGO_AMORTIGUACION;
+        }
+        return precio;
     }
-    //se arregla el impelemto
+
+    //se agrega garantia
     @Override
     public int calcularMesesGarantia() {
         return 6;

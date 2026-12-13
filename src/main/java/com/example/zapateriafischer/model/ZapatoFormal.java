@@ -7,6 +7,7 @@ public class ZapatoFormal extends Calzado implements Garantia {
     private static final int RECARGO_CUERO = 15000;
     private static final int RECARGO_POR_CM = 2000;
 
+    //Atributos
     private String tipoCierre;
     private int alturaTaco;
 

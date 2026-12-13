@@ -7,6 +7,7 @@ public class Bota extends Calzado implements Garantia {
     private static final int RECARGO_IMPERMEABLE = 10000;
     private static final int RECARGO_CANA_ALTA = 8000;
 
+    //Atributos
     private String alturaCana; //alturacaña
     private boolean impermeable;
 

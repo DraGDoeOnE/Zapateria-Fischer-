@@ -45,7 +45,7 @@ public class ClienteDAOImpl implements ClienteDAO{
     @Override
     public void insertar(Cliente cliente) throws PersistenciaException {
         String query = "INSERT INTO cliente " +
-                "(rut, nombre, ApellidoPaterno, ApellidoMaterno, Telefono,Correo) " +
+                "(rut, nombres, Apellido_Paterno, Apellido_Materno, Telefono, Correo) " +
                 "VALUES (?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
@@ -69,7 +69,7 @@ public class ClienteDAOImpl implements ClienteDAO{
     @Override
     public boolean actualizar(Cliente cliente) throws PersistenciaException {
 
-        String query = "UPDATE cliente SET Nombres=?, ApellidoPaterno=?, ApellidoMaterno=?, Telefono=?, Correo=? WHERE Rut=?";
+        String query = "UPDATE cliente SET Nombres=?, Apellido_Paterno=?, Apellido_Materno=?, Telefono=?, Correo=? WHERE Rut=?";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
              PreparedStatement ps = conexion.prepareStatement(query)) {

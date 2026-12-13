@@ -8,11 +8,9 @@
 
 <BorderPane prefHeight="620.0" prefWidth="920.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.zapateriafischer.controller.MainController">
 
-    <!-- ==================== IZQUIERDA: LOGO / IMAGEN Y NOMBRE ==================== -->
     <left>
         <VBox alignment="CENTER" prefWidth="340.0" spacing="18.0" style="-fx-background-color: #191970; -fx-padding: 35;">
 
-            <!-- Espacio reservado para la imagen / logo del negocio -->
             <StackPane maxHeight="359.0" maxWidth="267.0" prefHeight="359.0" prefWidth="251.0" style="-fx-background-color: rgba(255,255,255,0.12); -fx-background-radius: 14; -fx-border-color: rgba(255,255,255,0.35); -fx-border-radius: 14; -fx-border-width: 1.5;">
                 <ImageView fx:id="imgLogo" fitHeight="341.0" fitWidth="245.0" pickOnBounds="true" preserveRatio="true">
                     <image>
@@ -32,7 +30,6 @@
         </VBox>
     </left>
 
-    <!-- ==================== DERECHA: MENÚ CON LOS 3 BOTONES ==================== -->
     <center>
         <VBox alignment="CENTER" spacing="22.0" style="-fx-background-color: #f8f9fa; -fx-padding: 40;">
             <VBox alignment="CENTER" spacing="5.0">
@@ -44,7 +41,6 @@
                 </Label>
             </VBox>
 
-            <!-- Tarjeta contenedora de los botones -->
             <VBox alignment="CENTER" maxWidth="320.0" spacing="14.0" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 10; -fx-border-color: #dee2e6; -fx-border-radius: 10;">
 
                 <Button fx:id="btnClientes" maxWidth="Infinity" prefHeight="46.0" style="-fx-background-color: #191970; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 6; -fx-cursor: hand;" text="Gestion de Clientes">

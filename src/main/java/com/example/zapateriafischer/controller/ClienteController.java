@@ -1,5 +1,7 @@
 package com.example.zapateriafischer.controller;
 
+import com.example.zapateriafischer.dao.ClienteDAO;
+import com.example.zapateriafischer.dao.ClienteDAOImpl;
 import com.example.zapateriafischer.model.Cliente;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -74,6 +76,7 @@ public class ClienteController {
 
     @FXML private Label lblMensaje;
 
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
     private final ObservableList<Cliente> listaClientes = FXCollections.observableArrayList();
 
     public void initialize(){

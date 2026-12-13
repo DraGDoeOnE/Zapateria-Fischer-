@@ -1,8 +1,6 @@
 package com.example.zapateriafischer.controller;
 
-import com.example.zapateriafischer.dao.CalzadoDAO;
-import com.example.zapateriafischer.dao.CalzadoDAOImpl;
-import com.example.zapateriafischer.dao.PersistenciaException;
+import com.example.zapateriafischer.dao.*;
 import com.example.zapateriafischer.model.*;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -137,7 +135,9 @@ public class VentaController {
     @FXML
     private Label lblMensaje;
 
+
     private final CalzadoDAO calzadoDAO = new CalzadoDAOImpl();
+    private final ClienteDAO clienteDAO = new ClienteDAOImpl();
     private final ObservableList<Calzado> listaCalzados = FXCollections.observableArrayList();
 
     public void initialize() {

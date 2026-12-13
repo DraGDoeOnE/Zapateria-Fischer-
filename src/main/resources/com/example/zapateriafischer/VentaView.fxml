@@ -70,7 +70,7 @@
                     <Label maxWidth="Infinity" style="-fx-font-weight: bold;" text="Datos del Pedido" HBox.hgrow="ALWAYS">
                         <font><Font size="16.0" /></font>
                     </Label>
-                    <Button fx:id="btnCrear" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Crear" />
+                    <Button fx:id="btnCrear" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Crear pedido" />
                <Button fx:id="btnGuardar" layoutX="310.0" layoutY="10.0" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="Guardar" />
                     <Button fx:id="btnEditar" style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;" text="Editar" />
                     <Button fx:id="btnEliminar" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar" />

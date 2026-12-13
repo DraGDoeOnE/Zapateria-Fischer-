@@ -5,10 +5,7 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 public class ClienteController {
 
@@ -17,6 +14,24 @@ public class ClienteController {
 
     @FXML
     private TextField txtBuscarNombre;
+
+    @FXML
+    private Button btnBuscar;
+
+    @FXML
+    private Button btnLimpiarFiltros;
+
+    @FXML
+    private Button btnCrear;
+
+    @FXML
+    private Button btnEditar;
+
+    @FXML
+    private Button btnEliminar;
+
+    @FXML
+    private Button btnLimpiarFormulario;
 
     @FXML
     private TableView<Cliente> tblClientes;
@@ -63,17 +78,32 @@ public class ClienteController {
 
     public void initialize(){
 
+        //acciones de los botones
+        btnCrear.setOnAction(e -> agregarCliente());
+        btnEditar.setOnAction(e -> editarCliente());
+        btnEliminar.setOnAction(e -> eliminarCliente());
+        btnBuscar.setOnAction(e -> buscarCliente());
+        btnLimpiarFiltros.setOnAction(e -> limpiarFiltros());
+        btnLimpiarFormulario.setOnAction(e -> limpiarFormulario());
+
         // Configurar columnas
-        colRut.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getRut()));
-        colNombres.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombres()));
-        colApellidoPaterno.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getApellidoPaterno()));
-        colApellidoMaterno.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getApellidoMaterno()));
-        colTelefono.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTelefono()));
-        colCorreo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCorreo()));
+        colRut.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getRut()));
+        colNombres.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getNombres()));
+        colApellidoPaterno.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getApellidoPaterno()));
+        colApellidoMaterno.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getApellidoMaterno()));
+        colTelefono.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getTelefono()));
+        colCorreo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getCorreo()));
 
         tblClientes.setItems(listaClientes);
 
         tblClientes.getSelectionModel().selectedItemProperty().addListener((obs, anterior, seleccionado) -> {
+
             if (seleccionado != null) {
                 txtRut.setText(seleccionado.getRut());
                 txtRut.setDisable(true); // El RUT es llave primaria, no se edita
@@ -88,6 +118,7 @@ public class ClienteController {
 
     //metodo crear cliente
     private void agregarCliente() {
+
         try {
             Cliente nuevo = new Cliente(
                     txtRut.getText(),
@@ -117,7 +148,9 @@ public class ClienteController {
 
     //metodo editarCliente
     private void editarCliente() {
+
         Cliente seleccionado = tblClientes.getSelectionModel().getSelectedItem();
+
         if (seleccionado == null) {
             lblMensaje.setText("Seleccione un cliente de la tabla para editar.");
             return;
@@ -137,6 +170,61 @@ public class ClienteController {
         } catch (IllegalArgumentException e) {
             lblMensaje.setText("Error: " + e.getMessage());
         }
+    }
+
+    private void eliminarCliente() {
+
+        Cliente seleccionado = tblClientes.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un cliente de la tabla para eliminar.");
+            return;
+        }
+
+        listaClientes.remove(seleccionado);
+        limpiarFormulario();
+        lblMensaje.setText("Cliente eliminado.");
+    }
+
+    //metodo BuscarCliente
+    private void buscarCliente() {
+
+        String rut = txtBuscarRut.getText().trim().toLowerCase();
+        String nombre = txtBuscarNombre.getText().trim().toLowerCase();
+
+        ObservableList<Cliente> filtrados = FXCollections.observableArrayList();
+
+        for (Cliente c : listaClientes) {
+            boolean coincideRut = rut.isEmpty() || c.getRut().toLowerCase().contains(rut);
+            String nombreCompleto = (c.getNombres() + " " + c.getApellidoPaterno() + " " + c.getApellidoMaterno()).toLowerCase();
+            boolean coincideNombre = nombre.isEmpty() || nombreCompleto.contains(nombre);
+
+            if (coincideRut && coincideNombre) {
+                filtrados.add(c);
+            }
+        }
+        tblClientes.setItems(filtrados);
+        lblMensaje.setText("Resultados encontrados: " + filtrados.size());
+    }
+
+    //metodo limpiar
+    private void limpiarFiltros() {
+        txtBuscarRut.clear();
+        txtBuscarNombre.clear();
+        tblClientes.setItems(listaClientes);
+        lblMensaje.setText("Filtros limpiados.");
+    }
+
+    //limpiarFormulario
+    private void limpiarFormulario() {
+        txtRut.clear();
+        txtRut.setDisable(false);
+        txtNombres.clear();
+        txtApellidoPaterno.clear();
+        txtApellidoMaterno.clear();
+        txtTelefono.clear();
+        txtCorreo.clear();
+        tblClientes.getSelectionModel().clearSelection();
     }
 
 

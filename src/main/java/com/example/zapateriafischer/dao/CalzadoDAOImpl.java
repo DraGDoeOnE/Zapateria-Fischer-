@@ -18,7 +18,7 @@ public class CalzadoDAOImpl implements CalzadoDAO {
     public List<Calzado> listarTodos() throws PersistenciaException {
 
         List<Calzado> calzados = new ArrayList<>();
-        String sql = "SELECT c.codigo, c.id_tipo, c.estado, c.marca, c.talla, c.color, c.material, " +
+        String query = "SELECT c.codigo, c.id_tipo, c.estado, c.marca, c.talla, c.color, c.material, " +
                 "cl.rut, cl.nombres, cl.apellido_paterno, cl.apellido_materno, cl.telefono, cl.correo, " +
                 "z.tipo_uso, z.amortiguacion, " +
                 "zf.tipo_cierre, zf.altura_taco, " +
@@ -31,7 +31,7 @@ public class CalzadoDAOImpl implements CalzadoDAO {
                 "ORDER BY c.codigo";
 
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql);
+             PreparedStatement ps = conexion.prepareStatement(query);
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -80,11 +80,11 @@ public class CalzadoDAOImpl implements CalzadoDAO {
     @Override
     public void guardar(Calzado calzado) throws PersistenciaException {
 
-        String sqlCalzado = "INSERT INTO calzado (codigo, id_tipo, estado, marca, talla, color, material, rut_cliente) " +
+        String query = "INSERT INTO calzado (codigo, id_tipo, estado, marca, talla, color, material, rut_cliente) " +
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
-            try (PreparedStatement ps = conexion.prepareStatement(sqlCalzado)) {
+            try (PreparedStatement ps = conexion.prepareStatement(query)) {
                 ps.setString(1, calzado.getCodigo());
                 ps.setInt(2, obtenerIdTipo(calzado));
                 ps.setString(3, calzado.getEstado());
@@ -97,24 +97,24 @@ public class CalzadoDAOImpl implements CalzadoDAO {
             }
 
             if (calzado instanceof Zapatilla zapatilla) {
-                String sql = "INSERT INTO zapatilla (codigo, tipo_uso, amortiguacion) VALUES (?, ?, ?)";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "INSERT INTO zapatilla (codigo, tipo_uso, amortiguacion) VALUES (?, ?, ?)";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, zapatilla.getCodigo());
                     ps.setString(2, zapatilla.getTipoUso());
                     ps.setString(3, zapatilla.getAmortiguacion());
                     ps.executeUpdate();
                 }
             } else if (calzado instanceof ZapatoFormal formal) {
-                String sql = "INSERT INTO zapato_formal (codigo, tipo_cierre, altura_taco) VALUES (?, ?, ?)";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "INSERT INTO zapato_formal (codigo, tipo_cierre, altura_taco) VALUES (?, ?, ?)";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, formal.getCodigo());
                     ps.setString(2, formal.getTipoCierre());
                     ps.setInt(3, formal.getAlturaTaco());
                     ps.executeUpdate();
                 }
             } else if (calzado instanceof Bota bota) {
-                String sql = "INSERT INTO bota (codigo, altura_cana, impermeable) VALUES (?, ?, ?)";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "INSERT INTO bota (codigo, altura_cana, impermeable) VALUES (?, ?, ?)";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, bota.getCodigo());
                     ps.setString(2, bota.getAlturaCana());
                     ps.setBoolean(3, bota.isImpermeable());
@@ -131,11 +131,11 @@ public class CalzadoDAOImpl implements CalzadoDAO {
     @Override
     public void actualizar(Calzado calzado) throws PersistenciaException {
 
-        String sqlCalzado = "UPDATE calzado SET estado = ?, marca = ?, talla = ?, color = ?, material = ?, rut_cliente = ? " +
+        String query = "UPDATE calzado SET estado = ?, marca = ?, talla = ?, color = ?, material = ?, rut_cliente = ? " +
                 "WHERE codigo = ?";
 
         try (Connection conexion = ConexionBD.obtenerConexion()) {
-            try (PreparedStatement ps = conexion.prepareStatement(sqlCalzado)) {
+            try (PreparedStatement ps = conexion.prepareStatement(query)) {
                 ps.setString(1, calzado.getEstado());
                 ps.setString(2, calzado.getMarca());
                 ps.setInt(3, calzado.getTalla());
@@ -147,24 +147,24 @@ public class CalzadoDAOImpl implements CalzadoDAO {
             }
 
             if (calzado instanceof Zapatilla zapatilla) {
-                String sql = "UPDATE zapatilla SET tipo_uso = ?, amortiguacion = ? WHERE codigo = ?";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "UPDATE zapatilla SET tipo_uso = ?, amortiguacion = ? WHERE codigo = ?";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, zapatilla.getTipoUso());
                     ps.setString(2, zapatilla.getAmortiguacion());
                     ps.setString(3, zapatilla.getCodigo());
                     ps.executeUpdate();
                 }
             } else if (calzado instanceof ZapatoFormal formal) {
-                String sql = "UPDATE zapato_formal SET tipo_cierre = ?, altura_taco = ? WHERE codigo = ?";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "UPDATE zapato_formal SET tipo_cierre = ?, altura_taco = ? WHERE codigo = ?";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, formal.getTipoCierre());
                     ps.setInt(2, formal.getAlturaTaco());
                     ps.setString(3, formal.getCodigo());
                     ps.executeUpdate();
                 }
             } else if (calzado instanceof Bota bota) {
-                String sql = "UPDATE bota SET altura_cana = ?, impermeable = ? WHERE codigo = ?";
-                try (PreparedStatement ps = conexion.prepareStatement(sql)) {
+                String queryhija = "UPDATE bota SET altura_cana = ?, impermeable = ? WHERE codigo = ?";
+                try (PreparedStatement ps = conexion.prepareStatement(queryhija)) {
                     ps.setString(1, bota.getAlturaCana());
                     ps.setBoolean(2, bota.isImpermeable());
                     ps.setString(3, bota.getCodigo());
@@ -181,9 +181,9 @@ public class CalzadoDAOImpl implements CalzadoDAO {
     @Override
     public void eliminar(String codigo) throws PersistenciaException {
 
-        String sql = "DELETE FROM calzado WHERE codigo = ?";
+        String query = "DELETE FROM calzado WHERE codigo = ?";
         try (Connection conexion = ConexionBD.obtenerConexion();
-             PreparedStatement ps = conexion.prepareStatement(sql)) {
+             PreparedStatement ps = conexion.prepareStatement(query)) {
             ps.setString(1, codigo);
             ps.executeUpdate();
         } catch (SQLException e) {

@@ -94,6 +94,6 @@ public class Cliente {
     //to String
     @Override
     public String toString() {
-        return "rut: " + rut + " - " + nombres + " " + apellidoPaterno;
+        return "Rut: " + rut + " - " + nombres + " " + apellidoPaterno;
     }
 }

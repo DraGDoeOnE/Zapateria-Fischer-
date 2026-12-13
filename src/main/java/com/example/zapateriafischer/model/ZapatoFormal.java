@@ -1,77 +1,68 @@
 package com.example.zapateriafischer.model;
 
 public class ZapatoFormal extends Calzado implements Garantia {
-private static final double precio =35000;
 
-private boolean tipoCierre;
-private int alturaTacoCm;
-//contructor
+    public static final String TIPO = "ZapatoFormal";
+    private static final int PRECIO_BASE = 35000;
+    private static final int RECARGO_CUERO = 15000;
+    private static final int RECARGO_POR_CM = 2000;
 
+    private String tipoCierre;
+    private int alturaTaco;
 
-    public ZapatoFormal(boolean tipoCierre, int alturaTacoCm) {
-        this.tipoCierre = tipoCierre;
-        this.alturaTacoCm = alturaTacoCm;
+    //contructor
+    public ZapatoFormal() {
     }
 
-    public ZapatoFormal(String codigo, String estado, String marca, String material, String color, int talla, boolean tipoCierre, int alturaTacoCm) {
-        super(codigo, estado, marca, material, color, talla);
-        this.tipoCierre = tipoCierre;
-        setAlturaTacoCm(alturaTacoCm);
+    public ZapatoFormal(String codigo, String estado, String marca, String material, String color, int talla, Cliente cliente, String tipoCierre, int alturaTaco) {
+        super(codigo, estado, marca,material, color, talla, cliente);
+        setTipoCierre(tipoCierre);
+        setAlturaTaco(alturaTaco);
     }
-    //GGSS
 
-    public boolean isTipoCierre() {
+    //GG & SS
+    public String getTipoCierre() {
         return tipoCierre;
     }
 
-    public void setTipoCierre(boolean tipoCierre) {
+    public void setTipoCierre(String tipoCierre) {
+        if (tipoCierre == null || (!tipoCierre.equals("Cordones")
+                && !tipoCierre.equals("Hebilla")
+                && !tipoCierre.equals("Sin cordones"))) {
+            throw new IllegalArgumentException("Tipo de cierre inválido.");
+        }
         this.tipoCierre = tipoCierre;
     }
 
-    public int getAlturaTacoCm() {
-        return alturaTacoCm;
+    public int getAlturaTaco() {
+        return alturaTaco;
     }
 
-    public void setAlturaTacoCm(int alturaTacoCm) {
-        if (alturaTacoCm < 1 || alturaTacoCm > 8) {
-            throw new IllegalArgumentException("Los cm no pueden menores a 1 ni mayores a 8 ni nulos");
+    public void setAlturaTaco(int alturaTaco) {
+        if (alturaTaco < 1 || alturaTaco > 8) {
+            throw new IllegalArgumentException("La altura del taco debe estar entre 1 y 8 cm.");
         }
-        this.alturaTacoCm = alturaTacoCm;
+        this.alturaTaco = alturaTaco;
     }
 
     //Metodos
     @Override
-    public double calcularValorAlto() {
-    if(tipoCierre){
-        return 15000;
+    public String getTipo() {
+        return TIPO;
     }
-        return 0;
-    }
-
-   @Override
-   public double calcularValorBajo() {
-       if (alturaTacoCm == 4) {
-           return 2000;
-       }
-       if (alturaTacoCm == 5) {
-           return 4000;
-       }
-       if (alturaTacoCm == 6) {
-           return 6000;
-       }
-       if (alturaTacoCm == 7) {
-           return 8000;
-       }
-       if (alturaTacoCm == 8) {
-           return 10000;
-       }
-       return 0; 
-   }
 
     public double calculoTotal() {
-        return precio + calcularValorAlto() + calcularValorBajo();
+        int precio = PRECIO_BASE;
+        if (getMaterial().equals("Cuero")) {
+            precio += RECARGO_CUERO;
+        }
+        if (alturaTaco > 3) {
+            precio += (alturaTaco - 3) * RECARGO_POR_CM;
+        }
+        return precio;
     }
-    //se arregla el impelemto
+
+    //se agrega garantia
     @Override
     public int calcularMesesGarantia() {
         return 6;

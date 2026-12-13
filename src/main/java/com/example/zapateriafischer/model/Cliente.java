@@ -94,13 +94,6 @@ public class Cliente {
     //to String
     @Override
     public String toString() {
-        return "Cliente{" +
-                "rut='" + rut + '\'' +
-                ", nombres='" + nombres + '\'' +
-                ", apellidoPaterno='" + apellidoPaterno + '\'' +
-                ", apellidoMaterno='" + apellidoMaterno + '\'' +
-                ", telefono='" + telefono + '\'' +
-                ", correo='" + correo + '\'' +
-                '}';
+        return "rut: " + rut + " - " + nombres + " " + apellidoPaterno;
     }
 }

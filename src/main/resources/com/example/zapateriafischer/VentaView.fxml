@@ -5,8 +5,8 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
 <?import javafx.geometry.Insets?>
+
 <BorderPane prefHeight="620.0" prefWidth="1000.0"
             xmlns="http://javafx.com/javafx/17.0.12"
             xmlns:fx="http://javafx.com/fxml/1"
@@ -37,10 +37,8 @@
                 <ComboBox fx:id="cmbFiltroEstado" prefWidth="150.0" promptText="Estado"/>
                 <ComboBox fx:id="cmbFiltroMarca" prefWidth="130.0" promptText="Marca"/>
 
-                <Button fx:id="btnBuscar" text="Buscar" onAction="#onBuscar"
-                        style="-fx-background-color: #191970; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80.0"/>
-                <Button fx:id="btnLimpiarFiltros" text="↻ Limpiar" onAction="#onLimpiarFiltros"
-                        style="-fx-background-color: #6c757d; -fx-text-fill: white;" prefWidth="85.0"/>
+                <Button fx:id="btnBuscar" text="Buscar" style="-fx-background-color: #191970; -fx-text-fill: white; -fx-font-weight: bold;" prefWidth="80.0"/>
+                <Button fx:id="btnLimpiarFiltros" text="↻ Limpiar" style="-fx-background-color: #6c757d; -fx-text-fill: white;" prefWidth="85.0"/>
             </HBox>
         </VBox>
     </top>
@@ -77,11 +75,11 @@
                     <Label text="Detalle del Pedido" style="-fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                         <font><Font size="16.0"/></font>
                     </Label>
-                    <Button fx:id="btnCrear" text="+ Crear nuevo" onAction="#onCrear"
+                    <Button fx:id="btnCrear" text="+ Crear nuevo"
                             style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                    <Button fx:id="btnEditar" text="Editar" onAction="#onEditar"
+                    <Button fx:id="btnEditar" text="Editar"
                             style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;"/>
-                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar"
+                    <Button fx:id="btnEliminar" text="Eliminar"
                             style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;"/>
                 </HBox>
 
@@ -130,7 +128,7 @@
                     <HBox alignment="BOTTOM_LEFT" spacing="15.0">
                         <VBox HBox.hgrow="ALWAYS">
                             <Label text="PRECIO FINAL" style="-fx-text-fill: #6c757d; -fx-font-size: 11;"/>
-                            <Label fx:id="lblDetallePrecio" text="$0" style="-fx-font-weight: bold; -fx-text-fill: #191970;">
+                            <Label fx:id="lblDetallePrecio" text="\$0" style="-fx-font-weight: bold; -fx-text-fill: #191970;">
                                 <font><Font size="26.0"/></font>
                             </Label>
                         </VBox>

@@ -48,6 +48,9 @@ public class VentaController {
     private Spinner<Integer> spnTalla;
 
     @FXML
+    private GridPane panelDatos;
+
+    @FXML
     private GridPane panelZapatilla;
 
     @FXML
@@ -90,6 +93,9 @@ public class VentaController {
     private Button btnCrear;
 
     @FXML
+    private Button btnGuardar;
+
+    @FXML
     private Button btnEditar;
 
     @FXML
@@ -119,7 +125,6 @@ public class VentaController {
     @FXML
     private TableColumn<Calzado, String> colCliente;
 
-
     @FXML
     private Label lblDetallePrecio;
 
@@ -134,6 +139,17 @@ public class VentaController {
     public void initialize() {
 
         btnLimpiarFormulario.setOnAction(e -> limpiarFormulario());
+
+        //deshabilita panael de datos
+        panelDatos.setDisable(true);
+
+        //crear evento boton
+        btnCrear.setOnAction(event ->{
+            limpiarFormulario();
+            panelDatos.setDisable(false);
+            cmbEstado.setValue("Solicitado");
+            cmbEstado.setDisable(true);
+                });
 
         // Llenar opciones del formulario
         cmbTipo.setItems(FXCollections.observableArrayList(
@@ -170,8 +186,8 @@ public class VentaController {
                 e -> buscarCalzado());
         btnLimpiarFiltros.setOnAction(
                 e -> limpiarFiltros());
-        btnCrear.setOnAction(
-                e -> crearCalzado());
+        btnGuardar.setOnAction(
+                event -> crearCalzado());
         btnEditar.setOnAction(
                 e -> editarCalzado());
         btnEliminar.setOnAction(
@@ -226,51 +242,55 @@ public class VentaController {
         tblCalzados.setItems(listaCalzados);
 
         //mostrar detalle
-        tblCalzados.getSelectionModel().selectedItemProperty().addListener((
-                obs, anterior, seleccionado) -> {
-            mostrarDetalle(seleccionado);
-        });
+        tblCalzados.getSelectionModel().selectedItemProperty().addListener((observable, anterior, seleccionado) -> mostrarDetalle(seleccionado));
     }
 
-    private void mostrarDetalle(Calzado c) {
-        if (c == null) {
+    private void mostrarDetalle(Calzado calzado) {
+        if (calzado == null) {
             lblDetallePrecio.setText("$0");
             lblDetalleGarantia.setText("- meses");
             return;
         }
 
-        txtCodigo.setText(c.getCodigo());
-        txtCodigo.setDisable(true);
-        cmbTipo.setValue(c.getTipo());
-        cmbTipo.setDisable(true);
-        cmbEstado.setValue(c.getEstado());
-        cmbMarca.setValue(c.getMarca());
-        spnTalla.getValueFactory().setValue(c.getTalla());
-        cmbColor.setValue(c.getColor());
-        cmbMaterial.setValue(c.getMaterial());
-        cmbCliente.setValue(c.getCliente());
+        //habilita paneldatos y estado
+        panelDatos.setDisable(false);
+        cmbEstado.setDisable(false);
 
-        if (c instanceof Zapatilla z) {
+        txtCodigo.setText(calzado.getCodigo());
+        txtCodigo.setDisable(true);
+        cmbTipo.setValue(calzado.getTipo());
+        cmbTipo.setDisable(true);
+        cmbEstado.setValue(calzado.getEstado());
+        cmbMarca.setValue(calzado.getMarca());
+        spnTalla.getValueFactory().setValue(calzado.getTalla());
+        cmbColor.setValue(calzado.getColor());
+        cmbMaterial.setValue(calzado.getMaterial());
+        cmbCliente.setValue(calzado.getCliente());
+
+        if (calzado instanceof Zapatilla z) {
             cmbTipoUso.setValue(z.getTipoUso());
             cmbAmortiguacion.setValue(z.getAmortiguacion());
-        } else if (c instanceof ZapatoFormal zf) {
+
+        } else if (calzado instanceof ZapatoFormal zf) {
             cmbTipoCierre.setValue(zf.getTipoCierre());
             spnAlturaTaco.getValueFactory().setValue(zf.getAlturaTaco());
-        } else if (c instanceof Bota b) {
+
+        } else if (calzado instanceof Bota b) {
             cmbAlturaCana.setValue(b.getAlturaCana());
             chkImpermeable.setSelected(b.isImpermeable());
         }
 
-        lblDetallePrecio.setText("$" + formatearPrecio(c.calculoTotal()));
-        if (c instanceof Garantia g) {
+        lblDetallePrecio.setText("$" + formatearPrecio(calzado.calculoTotal()));
+        if (calzado instanceof Garantia g) {
             lblDetalleGarantia.setText(g.calcularMesesGarantia() + " meses");
+
         } else {
             lblDetalleGarantia.setText("Sin garantía");
         }
     }
 
     private String formatearPrecio(double precio) {
-        return String.format("%,d", precio).replace(',', '.');
+        return String.format("%,.0f", precio).replace(',', '.');
     }
 
     private void buscarCalzado() {
@@ -284,14 +304,14 @@ public class VentaController {
         ObservableList<Calzado> filtrados = FXCollections.observableArrayList();
 
         for (Calzado c : listaCalzados) {
-            boolean okCodigo = codigo.isEmpty() || c.getCodigo().toLowerCase().contains(codigo);
+            boolean listoCodigo = codigo.isEmpty() || c.getCodigo().toLowerCase().contains(codigo);
             String datosCliente = (c.getCliente().getRut() + " " + c.getCliente().getNombres() + " " + c.getCliente().getApellidoPaterno()).toLowerCase();
-            boolean okCliente = cliente.isEmpty() || datosCliente.contains(cliente);
-            boolean okTipo = tipo == null || tipo.equals("Todos") || c.getTipo().equals(tipo);
-            boolean okEstado = estado == null || estado.equals("Todos") || c.getEstado().equals(estado);
-            boolean okMarca = marca == null || marca.equals("Todos") || c.getMarca().equals(marca);
+            boolean listoCliente = cliente.isEmpty() || datosCliente.contains(cliente);
+            boolean listoTipo = tipo == null || tipo.equals("Todos") || c.getTipo().equals(tipo);
+            boolean listoEstado = estado == null || estado.equals("Todos") || c.getEstado().equals(estado);
+            boolean listoMarca = marca == null || marca.equals("Todos") || c.getMarca().equals(marca);
 
-            if (okCodigo && okCliente && okTipo && okEstado && okMarca) {
+            if (listoCodigo && listoCliente && listoTipo && listoEstado && listoMarca) {
                 filtrados.add(c);
             }
         }
@@ -428,7 +448,7 @@ public class VentaController {
         cmbTipo.setDisable(false);
         cmbEstado.setValue(null);
         cmbMarca.setValue(null);
-        spnTalla.getValueFactory().setValue(40);
+        spnTalla.getValueFactory().setValue(null);
         cmbColor.setValue(null);
         cmbMaterial.setValue(null);
         cmbCliente.setValue(null);
@@ -436,12 +456,14 @@ public class VentaController {
         cmbTipoUso.setValue(null);
         cmbAmortiguacion.setValue(null);
         cmbTipoCierre.setValue(null);
-        spnAlturaTaco.getValueFactory().setValue(3);
+        spnAlturaTaco.getValueFactory().setValue(null);
         cmbAlturaCana.setValue(null);
         chkImpermeable.setSelected(false);
 
         lblDetallePrecio.setText("$0");
         lblDetalleGarantia.setText("- meses");
         tblCalzados.getSelectionModel().clearSelection();
+
+        panelDatos.setDisable(true);
     }
 }

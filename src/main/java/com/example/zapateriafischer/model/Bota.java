@@ -2,29 +2,34 @@ package com.example.zapateriafischer.model;
 
 public class Bota extends Calzado implements Garantia {
 
+    public static final String TIPO = "Bota";
+    private static final int PRECIO_BASE = 45000;
+    private static final int RECARGO_IMPERMEABLE = 10000;
+    private static final int RECARGO_CANA_ALTA = 8000;
+
     private String alturaCana; //alturacaña
     private boolean impermeable;
-    private static final double precio = 45000;
 
-    //contructor
+    //Contructor
+    public Bota() {
+    }
 
-
-    public Bota(String alturaCana, boolean impermeable) {
-        this.alturaCana = alturaCana;
+    public Bota(String codigo, String estado, String marca, String material, String color, int talla, Cliente cliente, String alturaCana, boolean impermeable) {
+        super(codigo, estado, marca,material, color, talla, cliente);
+        setAlturaCana(alturaCana);
         this.impermeable = impermeable;
     }
 
-    public Bota(String codigo, String estado, String marca, String material, String color, int talla, String alturaCana, boolean impermeable) {
-        super(codigo, estado, marca, material, color, talla);
-        this.alturaCana = alturaCana;
-        this.impermeable = impermeable;
-    }
-//GGSS
+    //GG & SS
     public String getAlturaCana() {
         return alturaCana;
     }
 
     public void setAlturaCana(String alturaCana) {
+        if (alturaCana == null) {
+            throw new IllegalArgumentException("La altura de caña no puede estar vacia.");
+        }
+
         boolean valida = alturaCana.equalsIgnoreCase("Baja")
                 || alturaCana.equalsIgnoreCase("Media")
                 || alturaCana.equalsIgnoreCase("Alta");
@@ -43,28 +48,26 @@ public class Bota extends Calzado implements Garantia {
     public void setImpermeable(boolean impermeable) {
         this.impermeable = impermeable;
     }
+
     //METODOS
     @Override
-    public double calcularValorAlto() {
-        if(impermeable){
-            return 10000;
-        }
-        return 0;
-    }
-
-    @Override
-    public double calcularValorBajo() {
-        if (alturaCana.equalsIgnoreCase("Alta")) {
-            return 8000;
-        }
-        return 0;
+    public String getTipo() {
+        return TIPO;
     }
 
     @Override
     public double calculoTotal() {
-        return precio + calcularValorAlto() + calcularValorBajo();
+        int precio = PRECIO_BASE;
+        if (impermeable) {
+            precio += RECARGO_IMPERMEABLE;
+        }
+        if (alturaCana.equals("Alta")) {
+            precio += RECARGO_CANA_ALTA;
+        }
+        return precio;
     }
-    //se arregla el impelemto
+
+    //se agrega garantia
     @Override
     public int calcularMesesGarantia() {
         return 12;

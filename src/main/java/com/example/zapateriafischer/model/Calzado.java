@@ -22,9 +22,9 @@ public abstract class Calzado {
         this.codigo = codigo.trim().toUpperCase();
         setEstado(estado);
         setMarca(marca);
-        setTalla(talla);
-        setColor(color);
         setMaterial(material);
+        setColor(color);
+        setTalla(talla);
         setCliente(cliente);
     }
 
@@ -117,11 +117,6 @@ public abstract class Calzado {
 
     //metos astactos
     public abstract String getTipo();
-
-    public abstract double calcularValorAlto();
-
-    public abstract double calcularValorBajo();
-
     public abstract double calculoTotal();
 
 

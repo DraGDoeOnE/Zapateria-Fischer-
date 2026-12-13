@@ -15,7 +15,7 @@ public class Zapatilla extends Calzado implements Garantia{
     public Zapatilla() {
     }
 
-    public Zapatilla(String codigo, String estado, String marca, int talla, String color, String material, Cliente cliente, String tipoUso, String amortiguacion) {
+    public Zapatilla(String codigo, String estado, String marca, String material, String color, int talla, Cliente cliente, String tipoUso, String amortiguacion) {
         super(codigo, estado, marca, material, color, talla, cliente);
         setTipoUso(tipoUso);
         setAmortiguacion(amortiguacion);

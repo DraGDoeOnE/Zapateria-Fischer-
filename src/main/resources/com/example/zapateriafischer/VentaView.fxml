@@ -63,82 +63,121 @@
                 </TableView>
             </VBox>
 
-            <!-- PANEL DERECHO: DETALLE DEL CALZADO Y BOTONES DE ACCIÓN -->
-            <VBox spacing="12.0" style="-fx-padding: 12; -fx-background-color: #f8f9fa;">
-                <!-- Encabezado y botones Crear / Editar / Eliminar -->
+            <!-- PANEL DERECHO: FORMULARIO DE PEDIDO -->
+            <VBox spacing="10.0" style="-fx-padding: 12; -fx-background-color: #f8f9fa;">
+                <!-- Encabezado y botones -->
                 <HBox alignment="CENTER_LEFT" spacing="8.0">
-                    <Label maxWidth="Infinity" style="-fx-font-weight: bold;" text="Detalle del Pedido" HBox.hgrow="ALWAYS">
-                        <font><Font size="16.0" /></font>
+                    <Label text="Datos del Pedido" style="-fx-font-weight: bold;" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                        <font><Font size="16.0"/></font>
                     </Label>
-                    <Button fx:id="btnCrear" style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;" text="+ Crear nuevo" />
-                    <Button fx:id="btnEditar" style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;" text="Editar" />
-                    <Button fx:id="btnEliminar" style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;" text="Eliminar" />
+                    <Button fx:id="btnCrear" text="+ Crear"
+                            style="-fx-background-color: #28a745; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button fx:id="btnEditar" text="Editar"
+                            style="-fx-background-color: #1E90FF; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                    <Button fx:id="btnEliminar" text="Eliminar"
+                            style="-fx-background-color: #dc3545; -fx-text-fill: white; -fx-font-weight: bold;"/>
                 </HBox>
 
-                <Separator />
+                <Separator/>
 
-                <!-- Tarjeta de datos del calzado seleccionado -->
-                <VBox spacing="8.0" style="-fx-background-color: white; -fx-border-color: #dee2e6; -fx-padding: 15; -fx-background-radius: 5; -fx-border-radius: 5;" VBox.vgrow="ALWAYS">
-                    <HBox alignment="CENTER_LEFT" spacing="10.0">
-                        <Label fx:id="lblDetalleCodigo" style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="ZAP-0000">
-                            <font><Font size="13.0" /></font>
-                        </Label>
-                        <Label fx:id="lblDetalleEstado" style="-fx-font-weight: bold; -fx-padding: 2 8; -fx-background-color: #e9ecef; -fx-background-radius: 4;" text="Seleccione un pedido" />
-                    </HBox>
+                <!-- Tarjeta del formulario -->
+                <ScrollPane fitToWidth="true" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+                    <VBox spacing="10.0" style="-fx-background-color: white; -fx-border-color: #dee2e6; -fx-padding: 14; -fx-background-radius: 5; -fx-border-radius: 5;">
 
-                    <Label fx:id="lblDetalleTitulo" style="-fx-font-weight: bold;" text="Ningún calzado seleccionado">
-                        <font><Font size="18.0" /></font>
-                    </Label>
+                        <!-- Datos comunes de Calzado -->
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
 
-                    <!-- Grilla de atributos -->
-                    <GridPane hgap="10.0" vgap="8.0">
-                        <columnConstraints>
-                            <ColumnConstraints prefWidth="115.0" />
-                            <ColumnConstraints hgrow="ALWAYS" />
-                        </columnConstraints>
+                            <Label text="Código:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <TextField fx:id="txtCodigo" promptText="ZAP-0001" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
 
-                        <Label style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="Marca:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
-                        <Label fx:id="lblDetalleMarca" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                            <Label text="Tipo:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione tipo..." GridPane.rowIndex="1" GridPane.columnIndex="1"/>
 
-                        <Label style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="Talla / Color:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
-                        <Label fx:id="lblDetalleTallaColor" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            <Label text="Estado:" style="-fx-font-weight: bold;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbEstado" maxWidth="Infinity" promptText="Seleccione estado..." GridPane.rowIndex="2" GridPane.columnIndex="1"/>
 
-                        <Label style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="Material:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
-                        <Label fx:id="lblDetalleMaterial" text="-" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                            <Label text="Marca:" style="-fx-font-weight: bold;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbMarca" maxWidth="Infinity" promptText="Seleccione marca..." GridPane.rowIndex="3" GridPane.columnIndex="1"/>
 
-                        <Label style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="Especificación:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
-                        <Label fx:id="lblDetalleEspecifico" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                            <Label text="Talla (30-46):" style="-fx-font-weight: bold;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                            <Spinner fx:id="spnTalla" maxWidth="Infinity" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
 
-                        <Label style="-fx-text-fill: #6c757d; -fx-font-weight: bold;" text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="4" />
-                        <Label fx:id="lblDetalleCliente" text="-" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                  <rowConstraints>
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                     <RowConstraints />
-                  </rowConstraints>
-                    </GridPane>
+                            <Label text="Color:" style="-fx-font-weight: bold;" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbColor" maxWidth="Infinity" promptText="Seleccione color..." GridPane.rowIndex="5" GridPane.columnIndex="1"/>
 
-                    <Region VBox.vgrow="ALWAYS" />
-                    <Separator />
+                            <Label text="Material:" style="-fx-font-weight: bold;" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" promptText="Seleccione material..." GridPane.rowIndex="6" GridPane.columnIndex="1"/>
 
-                    <!-- Precio final grande y garantía (como el $1,200.00 abajo en la imagen) -->
-                    <HBox alignment="BOTTOM_LEFT" spacing="15.0">
-                        <VBox HBox.hgrow="ALWAYS">
-                            <Label style="-fx-text-fill: #6c757d; -fx-font-size: 11;" text="PRECIO FINAL" />
-                            <Label fx:id="lblDetallePrecio" style="-fx-font-weight: bold; -fx-text-fill: #191970;" text="\$0">
-                                <font><Font size="26.0" /></font>
-                            </Label>
-                        </VBox>
-                        <VBox alignment="BOTTOM_RIGHT">
-                            <Label style="-fx-text-fill: #6c757d; -fx-font-size: 11;" text="GARANTÍA" />
-                            <Label fx:id="lblDetalleGarantia" style="-fx-font-weight: bold; -fx-text-fill: #28a745;" text="- meses">
-                                <font><Font size="16.0" /></font>
-                            </Label>
-                        </VBox>
-                    </HBox>
-                </VBox>
+                            <Label text="Cliente:" style="-fx-font-weight: bold;" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbCliente" maxWidth="Infinity" promptText="Seleccione cliente..." GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Separator/>
+
+                        <!-- Panel extra: ZAPATILLA -->
+                        <GridPane fx:id="panelZapatilla" hgap="10.0" vgap="8.0" visible="false" managed="false">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Tipo de uso:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbTipoUso" maxWidth="Infinity" promptText="Seleccione..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Amortiguación:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbAmortiguacion" maxWidth="Infinity" promptText="Seleccione..." GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <!-- Panel extra: ZAPATO FORMAL -->
+                        <GridPane fx:id="panelFormal" hgap="10.0" vgap="8.0" visible="false" managed="false">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Tipo cierre:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbTipoCierre" maxWidth="Infinity" promptText="Seleccione..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Taco (1-8 cm):" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <Spinner fx:id="spnAlturaTaco" maxWidth="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <!-- Panel extra: BOTA -->
+                        <GridPane fx:id="panelBota" hgap="10.0" vgap="8.0" visible="false" managed="false">
+                            <columnConstraints>
+                                <ColumnConstraints prefWidth="115.0"/>
+                                <ColumnConstraints hgrow="ALWAYS"/>
+                            </columnConstraints>
+                            <Label text="Altura caña:" style="-fx-font-weight: bold;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                            <ComboBox fx:id="cmbAlturaCana" maxWidth="Infinity" promptText="Seleccione..." GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                            <Label text="Impermeable:" style="-fx-font-weight: bold;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                            <CheckBox fx:id="chkImpermeable" text="Sí, es impermeable" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                        </GridPane>
+
+                        <Separator/>
+
+                        <!-- Precio final, garantía y botón limpiar -->
+                        <HBox alignment="CENTER_LEFT" spacing="12.0">
+                            <VBox HBox.hgrow="ALWAYS">
+                                <Label text="PRECIO FINAL" style="-fx-text-fill: #6c757d; -fx-font-size: 11;"/>
+                                <Label fx:id="lblDetallePrecio" text="\$0" style="-fx-font-weight: bold; -fx-text-fill: #191970;">
+                                    <font><Font size="22.0"/></font>
+                                </Label>
+                            </VBox>
+                            <VBox alignment="CENTER_RIGHT">
+                                <Label text="GARANTÍA" style="-fx-text-fill: #6c757d; -fx-font-size: 11;"/>
+                                <Label fx:id="lblDetalleGarantia" text="- meses" style="-fx-font-weight: bold; -fx-text-fill: #28a745;">
+                                    <font><Font size="15.0"/></font>
+                                </Label>
+                            </VBox>
+                            <Button fx:id="btnLimpiarFormulario" text="Limpiar"
+                                    style="-fx-background-color: #6c757d; -fx-text-fill: white;"/>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
             </VBox>
         </SplitPane>
     </center>

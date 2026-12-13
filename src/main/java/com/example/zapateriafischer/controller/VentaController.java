@@ -1,4 +1,447 @@
 package com.example.zapateriafischer.controller;
 
+import com.example.zapateriafischer.model.*;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.*;
+import javafx.scene.layout.GridPane;
+
 public class VentaController {
+
+    @FXML
+    private ComboBox<String> cmbTipo;
+
+    @FXML
+    private ComboBox<String> cmbEstado;
+
+    @FXML
+    private ComboBox<String> cmbMarca;
+
+    @FXML
+    private ComboBox<String> cmbColor;
+
+    @FXML
+    private ComboBox<String> cmbMaterial;
+
+    @FXML
+    private ComboBox<Cliente> cmbCliente;
+
+    @FXML
+    private ComboBox<String> cmbTipoUso;
+
+    @FXML
+    private ComboBox<String> cmbAmortiguacion;
+
+    @FXML
+    private ComboBox<String> cmbTipoCierre;
+
+    @FXML
+    private ComboBox<String> cmbAlturaCana;
+
+    @FXML
+    private Spinner<Integer> spnAlturaTaco;
+
+    @FXML
+    private Spinner<Integer> spnTalla;
+
+    @FXML
+    private GridPane panelZapatilla;
+
+    @FXML
+    private GridPane panelFormal;
+
+    @FXML
+    private GridPane panelBota;
+
+    @FXML
+    private CheckBox chkImpermeable;
+
+    @FXML
+    private TextField txtCodigo;
+
+    @FXML
+    private TextField txtBuscarCodigo;
+
+    @FXML
+    private TextField txtBuscarCliente;
+
+    @FXML
+    private ComboBox<String> cmbFiltroTipo;
+
+    @FXML
+    private ComboBox<String> cmbFiltroEstado;
+
+    @FXML
+    private ComboBox<String> cmbFiltroMarca;
+
+    @FXML
+    private Button btnLimpiarFormulario;
+
+    @FXML
+    private Button btnBuscar;
+
+    @FXML
+    private Button btnLimpiarFiltros;
+
+    @FXML
+    private Button btnCrear;
+
+    @FXML
+    private Button btnEditar;
+
+    @FXML
+    private Button btnEliminar;
+
+    @FXML
+    private TableView<Calzado> tblCalzados;
+
+    @FXML
+    private TableColumn<Calzado, String> colCodigo;
+
+    @FXML
+    private TableColumn<Calzado, String> colTipo;
+
+    @FXML
+    private TableColumn<Calzado, String> colEstado;
+
+    @FXML
+    private TableColumn<Calzado, String> colMarca;
+
+    @FXML
+    private TableColumn<Calzado, Number> colTalla;
+
+    @FXML
+    private TableColumn<Calzado, String> colPrecio;
+
+    @FXML
+    private TableColumn<Calzado, String> colCliente;
+
+
+    @FXML
+    private Label lblDetallePrecio;
+
+    @FXML
+    private Label lblDetalleGarantia;
+
+    @FXML
+    private Label lblMensaje;
+
+    private final ObservableList<Calzado> listaCalzados = FXCollections.observableArrayList();
+
+    public void initialize() {
+
+        btnLimpiarFormulario.setOnAction(e -> limpiarFormulario());
+
+        // Llenar opciones del formulario
+        cmbTipo.setItems(FXCollections.observableArrayList(
+                "Zapatilla", "ZapatoFormal", "Bota"));
+        cmbEstado.setItems(FXCollections.observableArrayList(
+                "Solicitado", "En preparacion", "Listo para retiro", "Entregado"));
+        cmbMarca.setItems(FXCollections.observableArrayList(
+                "Generica", "Nacional", "Reconocida"));
+        cmbColor.setItems(FXCollections.observableArrayList(
+                "Negro", "Blanco", "Cafe", "Azul", "Gris", "Rojo"));
+        cmbMaterial.setItems(FXCollections.observableArrayList(
+                "Cuero", "Sintetico", "Tela"));
+
+        spnTalla.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                30, 46, 40));
+        spnAlturaTaco.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
+                1, 8, 3));
+
+        cmbTipoUso.setItems(FXCollections.observableArrayList(
+                "Urbana", "Running", "Deportiva"));
+        cmbAmortiguacion.setItems(FXCollections.observableArrayList(
+                "Basica", "Aire", "Gel"));
+        cmbTipoCierre.setItems(FXCollections.observableArrayList(
+                "Cordones", "Hebilla", "Sin cordones"));
+        cmbAlturaCana.setItems(FXCollections.observableArrayList(
+                "Baja", "Media", "Alta"));
+
+        // Mostrar solo los campos del tipo elegido
+        cmbTipo.valueProperty().addListener((
+                obs, ant, tipo) -> mostrarPorTipo(tipo));
+
+        //botones
+        btnBuscar.setOnAction(
+                e -> buscarCalzado());
+        btnLimpiarFiltros.setOnAction(
+                e -> limpiarFiltros());
+        btnCrear.setOnAction(
+                e -> crearCalzado());
+        btnEditar.setOnAction(
+                e -> editarCalzado());
+        btnEliminar.setOnAction(
+                e -> eliminarCalzado());
+
+        //combobox
+        cmbFiltroTipo.setItems(FXCollections.observableArrayList(
+                "Todos", "Zapatilla", "ZapatoFormal", "Bota"));
+        cmbFiltroEstado.setItems(FXCollections.observableArrayList(
+                "Todos", "Solicitado", "En preparacion", "Listo para retiro", "Entregado"));
+        cmbFiltroMarca.setItems(FXCollections.observableArrayList(
+                "Todos", "Generica", "Nacional", "Reconocida"));
+
+        //columnas
+        colCodigo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getCodigo()));
+        colTipo.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getTipo()));
+        colEstado.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getEstado()));
+        colMarca.setCellValueFactory(c ->
+                new SimpleStringProperty(c.getValue().getMarca()));
+        colTalla.setCellValueFactory(c ->
+                new SimpleIntegerProperty(c.getValue().getTalla()));
+        colPrecio.setCellValueFactory(c ->
+                new SimpleStringProperty("$" + formatearPrecio(c.getValue().calculoTotal())));
+        colCliente.setCellValueFactory(c ->
+                new SimpleStringProperty(
+                c.getValue().getCliente().getNombres() + " " + c.getValue().getCliente().getApellidoPaterno()
+        ));
+
+        tblCalzados.setRowFactory(tv -> new TableRow<>() {
+
+            @Override
+            protected void updateItem(Calzado calzado, boolean empty) {
+
+                super.updateItem(calzado, empty);
+                getStyleClass().removeAll(
+                        "fila-solicitado", "fila-preparacion", "fila-listo", "fila-entregado");
+
+                if (!empty && calzado != null) {
+                    switch (calzado.getEstado()) {
+                        case "Solicitado" -> getStyleClass().add("fila-solicitado");
+                        case "En preparacion" -> getStyleClass().add("fila-preparacion");
+                        case "Listo para retiro" -> getStyleClass().add("fila-listo");
+                        case "Entregado" -> getStyleClass().add("fila-entregado");
+                    }
+                }
+            }
+        });
+
+        tblCalzados.setItems(listaCalzados);
+
+        //mostrar detalle
+        tblCalzados.getSelectionModel().selectedItemProperty().addListener((
+                obs, anterior, seleccionado) -> {
+            mostrarDetalle(seleccionado);
+        });
+    }
+
+    private void mostrarDetalle(Calzado c) {
+        if (c == null) {
+            lblDetallePrecio.setText("$0");
+            lblDetalleGarantia.setText("- meses");
+            return;
+        }
+
+        txtCodigo.setText(c.getCodigo());
+        txtCodigo.setDisable(true);
+        cmbTipo.setValue(c.getTipo());
+        cmbTipo.setDisable(true);
+        cmbEstado.setValue(c.getEstado());
+        cmbMarca.setValue(c.getMarca());
+        spnTalla.getValueFactory().setValue(c.getTalla());
+        cmbColor.setValue(c.getColor());
+        cmbMaterial.setValue(c.getMaterial());
+        cmbCliente.setValue(c.getCliente());
+
+        if (c instanceof Zapatilla z) {
+            cmbTipoUso.setValue(z.getTipoUso());
+            cmbAmortiguacion.setValue(z.getAmortiguacion());
+        } else if (c instanceof ZapatoFormal zf) {
+            cmbTipoCierre.setValue(zf.getTipoCierre());
+            spnAlturaTaco.getValueFactory().setValue(zf.getAlturaTaco());
+        } else if (c instanceof Bota b) {
+            cmbAlturaCana.setValue(b.getAlturaCana());
+            chkImpermeable.setSelected(b.isImpermeable());
+        }
+
+        lblDetallePrecio.setText("$" + formatearPrecio(c.calculoTotal()));
+        if (c instanceof Garantia g) {
+            lblDetalleGarantia.setText(g.calcularMesesGarantia() + " meses");
+        } else {
+            lblDetalleGarantia.setText("Sin garantía");
+        }
+    }
+
+    private String formatearPrecio(double precio) {
+        return String.format("%,d", precio).replace(',', '.');
+    }
+
+    private void buscarCalzado() {
+
+        String codigo = txtBuscarCodigo.getText().trim().toLowerCase();
+        String cliente = txtBuscarCliente.getText().trim().toLowerCase();
+        String tipo = cmbFiltroTipo.getValue();
+        String estado = cmbFiltroEstado.getValue();
+        String marca = cmbFiltroMarca.getValue();
+
+        ObservableList<Calzado> filtrados = FXCollections.observableArrayList();
+
+        for (Calzado c : listaCalzados) {
+            boolean okCodigo = codigo.isEmpty() || c.getCodigo().toLowerCase().contains(codigo);
+            String datosCliente = (c.getCliente().getRut() + " " + c.getCliente().getNombres() + " " + c.getCliente().getApellidoPaterno()).toLowerCase();
+            boolean okCliente = cliente.isEmpty() || datosCliente.contains(cliente);
+            boolean okTipo = tipo == null || tipo.equals("Todos") || c.getTipo().equals(tipo);
+            boolean okEstado = estado == null || estado.equals("Todos") || c.getEstado().equals(estado);
+            boolean okMarca = marca == null || marca.equals("Todos") || c.getMarca().equals(marca);
+
+            if (okCodigo && okCliente && okTipo && okEstado && okMarca) {
+                filtrados.add(c);
+            }
+        }
+
+        tblCalzados.setItems(filtrados);
+        lblMensaje.setText("Pedidos encontrados: " + filtrados.size());
+    }
+
+    private void limpiarFiltros() {
+
+        txtBuscarCodigo.clear();
+        txtBuscarCliente.clear();
+        cmbFiltroTipo.setValue(null);
+        cmbFiltroEstado.setValue(null);
+        cmbFiltroMarca.setValue(null);
+        tblCalzados.setItems(listaCalzados);
+        lblMensaje.setText("Filtros limpiados.");
+    }
+
+    private void mostrarPorTipo(String tipo) {
+
+        boolean esZapatilla = "Zapatilla".equals(tipo);
+        boolean esFormal = "ZapatoFormal".equals(tipo);
+        boolean esBota = "Bota".equals(tipo);
+
+        panelZapatilla.setVisible(esZapatilla);
+        panelZapatilla.setManaged(esZapatilla);
+
+        panelFormal.setVisible(esFormal);
+        panelFormal.setManaged(esFormal);
+
+        panelBota.setVisible(esBota);
+        panelBota.setManaged(esBota);
+    }
+
+    private void crearCalzado() {
+
+        try {
+            String tipo = cmbTipo.getValue();
+            if (tipo == null) {
+                lblMensaje.setText("Error: Seleccione el tipo de calzado.");
+                return;
+            }
+
+            Calzado nuevo;
+            if (tipo.equals("Zapatilla")) {
+                nuevo = new Zapatilla(
+                        txtCodigo.getText(), cmbEstado.getValue(), cmbMarca.getValue(),
+                        cmbMaterial.getValue(), cmbColor.getValue(), spnTalla.getValue(),
+                        cmbCliente.getValue(), cmbTipoUso.getValue(), cmbAmortiguacion.getValue()
+                );
+            } else if (tipo.equals("ZapatoFormal")) {
+                nuevo = new ZapatoFormal(
+                        txtCodigo.getText(), cmbEstado.getValue(), cmbMarca.getValue(),
+                        cmbMaterial.getValue(), cmbColor.getValue(), spnTalla.getValue(),
+                        cmbCliente.getValue(), cmbTipoCierre.getValue(), spnAlturaTaco.getValue()
+                );
+            } else {
+                nuevo = new Bota(
+                        txtCodigo.getText(), cmbEstado.getValue(), cmbMarca.getValue(),
+                        cmbMaterial.getValue(), cmbColor.getValue(), spnTalla.getValue(),
+                        cmbCliente.getValue(), cmbAlturaCana.getValue(), chkImpermeable.isSelected()
+                );
+            }
+
+            for (Calzado c : listaCalzados) {
+                if (c.getCodigo().equalsIgnoreCase(nuevo.getCodigo())) {
+                    lblMensaje.setText("Error: Ya existe un pedido con el código " + nuevo.getCodigo());
+                    return;
+                }
+            }
+
+            listaCalzados.add(nuevo);
+            limpiarFormulario();
+            lblMensaje.setText("Pedido " + nuevo.getCodigo() + " registrado correctamente.");
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+    }
+
+    private void editarCalzado() {
+
+        Calzado seleccionado = tblCalzados.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un pedido de la tabla para editar.");
+            return;
+        }
+
+        try {
+            seleccionado.setEstado(cmbEstado.getValue());
+            seleccionado.setMarca(cmbMarca.getValue());
+            seleccionado.setTalla(spnTalla.getValue());
+            seleccionado.setColor(cmbColor.getValue());
+            seleccionado.setMaterial(cmbMaterial.getValue());
+            seleccionado.setCliente(cmbCliente.getValue());
+
+            if (seleccionado instanceof Zapatilla z) {
+                z.setTipoUso(cmbTipoUso.getValue());
+                z.setAmortiguacion(cmbAmortiguacion.getValue());
+            } else if (seleccionado instanceof ZapatoFormal zf) {
+                zf.setTipoCierre(cmbTipoCierre.getValue());
+                zf.setAlturaTaco(spnAlturaTaco.getValue());
+            } else if (seleccionado instanceof Bota b) {
+                b.setAlturaCana(cmbAlturaCana.getValue());
+                b.setImpermeable(chkImpermeable.isSelected());
+            }
+
+            tblCalzados.refresh();
+            mostrarDetalle(seleccionado);
+            lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " actualizado.");
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+    }
+
+    private void eliminarCalzado() {
+
+        Calzado seleccionado = tblCalzados.getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            lblMensaje.setText("Seleccione un pedido de la tabla para eliminar.");
+            return;
+        }
+
+        listaCalzados.remove(seleccionado);
+        mostrarDetalle(null);
+        lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " eliminado.");
+    }
+
+    private void limpiarFormulario() {
+        txtCodigo.clear();
+        txtCodigo.setDisable(false);
+        cmbTipo.setValue(null);
+        cmbTipo.setDisable(false);
+        cmbEstado.setValue(null);
+        cmbMarca.setValue(null);
+        spnTalla.getValueFactory().setValue(40);
+        cmbColor.setValue(null);
+        cmbMaterial.setValue(null);
+        cmbCliente.setValue(null);
+
+        cmbTipoUso.setValue(null);
+        cmbAmortiguacion.setValue(null);
+        cmbTipoCierre.setValue(null);
+        spnAlturaTaco.getValueFactory().setValue(3);
+        cmbAlturaCana.setValue(null);
+        chkImpermeable.setSelected(false);
+
+        lblDetallePrecio.setText("$0");
+        lblDetalleGarantia.setText("- meses");
+        tblCalzados.getSelectionModel().clearSelection();
+    }
 }

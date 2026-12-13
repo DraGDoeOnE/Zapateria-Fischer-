@@ -86,6 +86,37 @@ public class ClienteController {
         });
     }
 
+    //metodo crear cliente
+    private void agregarCliente() {
+        try {
+            Cliente nuevo = new Cliente(
+                    txtRut.getText(),
+                    txtNombres.getText(),
+                    txtApellidoPaterno.getText(),
+                    txtApellidoMaterno.getText(),
+                    txtTelefono.getText(),
+                    txtCorreo.getText()
+            );
+
+            // Verificar que el RUT no esté repetido
+            for (Cliente c : listaClientes) {
+                if (c.getRut().equalsIgnoreCase(nuevo.getRut())) {
+                    lblMensaje.setText("Error: Ya existe un cliente con el RUT " + nuevo.getRut());
+                    return;
+                }
+            }
+
+            listaClientes.add(nuevo);
+            limpiarFormulario(); //metodo para despues
+            lblMensaje.setText("Cliente registrado correctamente.");
+
+        } catch (IllegalArgumentException e) {
+            lblMensaje.setText("Error: " + e.getMessage());
+        }
+    }
+
+
+
 
 
 

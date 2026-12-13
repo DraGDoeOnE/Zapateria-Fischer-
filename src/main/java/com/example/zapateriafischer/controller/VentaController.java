@@ -156,6 +156,7 @@ public class VentaController {
                 });
 
         // Llenar opciones del formulario
+        cmbCliente.setOnShowing(e -> cargarClientes());
         cmbTipo.setItems(FXCollections.observableArrayList(
                 "Zapatilla", "ZapatoFormal", "Bota"));
         cmbEstado.setItems(FXCollections.observableArrayList(
@@ -166,6 +167,7 @@ public class VentaController {
                 "Negro", "Blanco", "Cafe", "Azul", "Gris", "Rojo"));
         cmbMaterial.setItems(FXCollections.observableArrayList(
                 "Cuero", "Sintetico", "Tela"));
+
 
         spnTalla.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(
                 30, 46, 40));
@@ -250,6 +252,14 @@ public class VentaController {
 
         //cargarcalzados al dao
         cargarCalzados();
+    }
+
+    private void cargarClientes() {
+        try {
+            cmbCliente.getItems().setAll(clienteDAO.obtenerTodos());
+        } catch (PersistenciaException e) {
+            lblMensaje.setText("Error al cargar clientes: " + e.getMessage());
+        }
     }
 
     private void cargarCalzados() { // <-- Aquí pegas el método nuevo

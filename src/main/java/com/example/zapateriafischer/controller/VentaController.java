@@ -473,7 +473,7 @@ public class VentaController {
         cmbTipo.setDisable(false);
         cmbEstado.setValue(null);
         cmbMarca.setValue(null);
-        spnTalla.getValueFactory().setValue(null);
+        spnTalla.getValueFactory().setValue(30);
         cmbColor.setValue(null);
         cmbMaterial.setValue(null);
         cmbCliente.setValue(null);
@@ -481,7 +481,7 @@ public class VentaController {
         cmbTipoUso.setValue(null);
         cmbAmortiguacion.setValue(null);
         cmbTipoCierre.setValue(null);
-        spnAlturaTaco.getValueFactory().setValue(null);
+        spnAlturaTaco.getValueFactory().setValue(1);
         cmbAlturaCana.setValue(null);
         chkImpermeable.setSelected(false);
 

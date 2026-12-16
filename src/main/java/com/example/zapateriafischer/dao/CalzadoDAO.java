@@ -10,6 +10,4 @@ public interface CalzadoDAO {
     void guardar(Calzado calzado) throws PersistenciaException;
     void actualizar(Calzado calzado) throws PersistenciaException;
     void eliminar(String codigo) throws PersistenciaException;
-
-
 }

@@ -228,7 +228,7 @@ public class ClienteController {
         lblMensaje.setText("Resultados encontrados: " + filtrados.size());
     }
 
-    //metodo limpiar
+    //metodo limpiar filtros
     private void limpiarFiltros() {
         txtBuscarRut.clear();
         txtBuscarNombre.clear();
@@ -247,13 +247,4 @@ public class ClienteController {
         txtCorreo.clear();
         tblClientes.getSelectionModel().clearSelection();
     }
-
-
-
-
-
-
-
-
-
 }

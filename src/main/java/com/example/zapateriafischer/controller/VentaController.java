@@ -135,9 +135,12 @@ public class VentaController {
     @FXML
     private Label lblMensaje;
 
-
+    //declaramos para usar la base de datos en controller
     private final CalzadoDAO calzadoDAO = new CalzadoDAOImpl();
+
+    //declaramos para usar la base de datos en controller
     private final ClienteDAO clienteDAO = new ClienteDAOImpl();
+
     private final ObservableList<Calzado> listaCalzados = FXCollections.observableArrayList();
 
     public void initialize() {
@@ -225,7 +228,10 @@ public class VentaController {
                 c.getValue().getCliente().getNombres() + " " + c.getValue().getCliente().getApellidoPaterno()
         ));
 
+
+        //usamos para personalizar la tabla view con etilo css
         tblCalzados.setRowFactory(tv -> new TableRow<>() {
+
 
             @Override
             protected void updateItem(Calzado calzado, boolean empty) {
@@ -262,7 +268,7 @@ public class VentaController {
         }
     }
 
-    private void cargarCalzados() { // <-- Aquí pegas el método nuevo
+    private void cargarCalzados() {
         try {
             listaCalzados.setAll(calzadoDAO.listarTodos());
         } catch (PersistenciaException e) {
@@ -409,6 +415,7 @@ public class VentaController {
                 }
             }
 
+            //agrega a la base de datos
             calzadoDAO.guardar(nuevo);
             cargarCalzados();
             limpiarFormulario();
@@ -446,7 +453,8 @@ public class VentaController {
                 b.setImpermeable(chkImpermeable.isSelected());
             }
 
-            calzadoDAO.actualizar(seleccionado); //edita en la base de datos
+            //edita en la base de datos
+            calzadoDAO.actualizar(seleccionado);
             tblCalzados.refresh();
             mostrarDetalle(seleccionado);
             lblMensaje.setText("Pedido " + seleccionado.getCodigo() + " actualizado.");

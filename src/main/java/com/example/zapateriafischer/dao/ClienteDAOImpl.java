@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ClienteDAOImpl implements ClienteDAO{
+
     @Override
     public List<Cliente> obtenerTodos() throws PersistenciaException {
         List<Cliente> cliente = new ArrayList<>();
@@ -39,7 +40,6 @@ public class ClienteDAOImpl implements ClienteDAO{
         }
 
         return cliente;
-
     }
 
     @Override
@@ -82,7 +82,6 @@ public class ClienteDAOImpl implements ClienteDAO{
             ps.setString(5, cliente.getCorreo());
             ps.setString(6, cliente.getRut());
 
-
             int filas = ps.executeUpdate();
 
             return filas>0;
@@ -109,5 +108,4 @@ public class ClienteDAOImpl implements ClienteDAO{
             throw new PersistenciaException("Error al eliminar un cliente.", e);
         }
     }
-
 }

@@ -76,10 +76,4 @@ public class MainController {
     public void cerrarSesion(){
         Platform.exit();
     }
-
-
-
-
-
-
 }
